@@ -1,26 +1,1153 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ─── 4-Way Theme System ─── */
+
+/* Default: Dark Gradient */
+:root,
+[data-theme="dark-gradient"] {
+  --bg-primary: 8 12 101;
+  --bg-secondary: 10 14 107;
+  --text-primary: 255 255 255;
+  --text-muted: 200 205 240;
+  --accent-primary: 234 88 12;
+  --accent-primary-end: 249 115 22;
+  --accent-secondary: 249 115 22;
+  --card-bg: 20 28 140;
+  --card-border: 50 65 185;
+  --surface-glass: 255 255 255;
+  --logo-filter: brightness(0) saturate(100%) invert(100%) drop-shadow(0 2px 10px rgba(249, 115, 22, 0.35));
+  --scrollbar-track: 7 11 85;
+  --scrollbar-thumb: 249 115 22;
+  --deck-card-bg: rgba(255, 255, 255, 0.07);
+  --deck-card-inner-bg: rgba(255, 255, 255, 0.03);
+  --deck-card-border: rgba(255, 255, 255, 0.12);
+  --deck-card-divider: rgba(255, 255, 255, 0.06);
+  --phone-shell-from: 45 55 72;
+  --phone-shell-to: 13 17 23;
+  --phone-screen: 5 8 16;
+  --phone-header: 15 23 42;
+  --phone-search: 30 41 59;
+  --phone-search-border: 51 65 85;
+  --phone-content: 2 6 23;
+  --phone-card: 15 23 42;
+  --phone-card-border: 30 41 59;
+  --phone-footer: 2 6 23;
+  --phone-divider: 30 41 59;
+  --phone-text: 255 255 255;
+  --phone-subtext: 100 116 139;
+  --phone-btn: 71 85 105;
+  --nav-bg: 18 24 130;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+[data-theme="dark-flat"] {
+  --bg-primary: 4 6 51;
+  --bg-secondary: 8 12 101;
+  --text-primary: 255 255 255;
+  --text-muted: 203 213 225;
+  --accent-primary: 249 115 22;
+  --accent-primary-end: 249 115 22;
+  --accent-secondary: 249 115 22;
+  --card-bg: 12 18 88;
+  --card-border: 35 55 145;
+  --surface-glass: 255 255 255;
+  --logo-filter: brightness(0) saturate(100%) invert(100%) drop-shadow(0 2px 10px rgba(249, 115, 22, 0.35));
+  --scrollbar-track: 4 6 51;
+  --scrollbar-thumb: 249 115 22;
+  --deck-card-bg: rgba(255, 255, 255, 0.07);
+  --deck-card-inner-bg: rgba(255, 255, 255, 0.03);
+  --deck-card-border: rgba(255, 255, 255, 0.12);
+  --deck-card-divider: rgba(255, 255, 255, 0.06);
+  --phone-shell-from: 45 55 72;
+  --phone-shell-to: 13 17 23;
+  --phone-screen: 5 8 16;
+  --phone-header: 15 23 42;
+  --phone-search: 30 41 59;
+  --phone-search-border: 51 65 85;
+  --phone-content: 2 6 23;
+  --phone-card: 15 23 42;
+  --phone-card-border: 30 41 59;
+  --phone-footer: 2 6 23;
+  --phone-divider: 30 41 59;
+  --phone-text: 255 255 255;
+  --phone-subtext: 100 116 139;
+  --phone-btn: 71 85 105;
+  --nav-bg: 14 20 90;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+[data-theme="light-corporate"] {
+  --bg-primary: 255 255 255;
+  --bg-secondary: 248 250 252;
+  --text-primary: 8 12 101;
+  --text-muted: 51 65 85;
+  --accent-primary: 234 88 12;
+  --accent-primary-end: 249 115 22;
+  --accent-secondary: 249 115 22;
+  --card-bg: 255 255 255;
+  --card-border: 214 220 240;
+  --surface-glass: 8 12 101;
+  --logo-filter: none;
+  --scrollbar-track: 235 238 255;
+  --scrollbar-thumb: 234 88 12;
+  --deck-card-bg: rgba(255, 255, 255, 0.92);
+  --deck-card-inner-bg: rgba(8, 12, 101, 0.03);
+  --deck-card-border: rgba(8, 12, 101, 0.12);
+  --deck-card-divider: rgba(8, 12, 101, 0.06);
+  --phone-shell-from: 210 218 235;
+  --phone-shell-to: 185 198 222;
+  --phone-screen: 246 248 255;
+  --phone-header: 255 255 255;
+  --phone-search: 241 244 251;
+  --phone-search-border: 203 212 232;
+  --phone-content: 241 244 251;
+  --phone-card: 255 255 255;
+  --phone-card-border: 214 220 240;
+  --phone-footer: 255 255 255;
+  --phone-divider: 214 220 240;
+  --phone-text: 8 12 101;
+  --phone-subtext: 100 116 139;
+  --phone-btn: 185 198 222;
+  --nav-bg: 240 241 245;
+}
+
+[data-theme="light-soft"] {
+  --bg-primary: 238 242 255;
+  --bg-secondary: 255 255 255;
+  --text-primary: 10 14 107;
+  --text-muted: 71 85 105;
+  --accent-primary: 249 115 22;
+  --accent-primary-end: 249 115 22;
+  --accent-secondary: 249 115 22;
+  --card-bg: 255 255 255;
+  --card-border: 210 215 245;
+  --surface-glass: 10 14 107;
+  --logo-filter: none;
+  --scrollbar-track: 225 230 255;
+  --scrollbar-thumb: 249 115 22;
+  --deck-card-bg: rgba(255, 255, 255, 0.92);
+  --deck-card-inner-bg: rgba(10, 14, 107, 0.03);
+  --deck-card-border: rgba(10, 14, 107, 0.12);
+  --deck-card-divider: rgba(10, 14, 107, 0.06);
+  --phone-shell-from: 215 222 245;
+  --phone-shell-to: 190 200 230;
+  --phone-screen: 248 250 255;
+  --phone-header: 255 255 255;
+  --phone-search: 238 242 255;
+  --phone-search-border: 210 215 245;
+  --phone-content: 238 242 255;
+  --phone-card: 255 255 255;
+  --phone-card-border: 210 215 245;
+  --phone-footer: 255 255 255;
+  --phone-divider: 210 215 245;
+  --phone-text: 10 14 107;
+  --phone-subtext: 100 116 139;
+  --phone-btn: 190 200 230;
+  --nav-bg: 232 235 242;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: rgb(var(--text-primary));
+  background: rgb(var(--bg-primary));
+}
+
+@media (min-width: 768px) {
+  body {
+    background-image: radial-gradient(circle at 1px 1px, rgb(var(--text-primary) / 0.025) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+}
+
+@layer utilities {
+  .app-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .app-scrollbar::-webkit-scrollbar-track {
+    background: rgb(var(--scrollbar-track, 7 11 85));
+  }
+
+  .app-scrollbar::-webkit-scrollbar-thumb {
+    background: rgb(var(--scrollbar-thumb, 249 115 22));
+    border-radius: 3px;
+  }
+
+  .app-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--scrollbar-thumb, 249 115 22)) rgb(var(--scrollbar-track, 7 11 85));
+  }
+}
+
+/* =============================================================
+   CHIP CHATBOT
+   ============================================================= */
+
+.cbot-wrap {
+  position: fixed;
+  bottom: 83px;
+  right: 25px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.cbot-wrap.is-open {
+  bottom: 20px;
+}
+
+.cbot-window {
+  width: min(360px, calc(100vw - 32px));
+  max-height: min(560px, calc(100svh - 110px));
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid #dde1f0;
+  box-shadow: 0 10px 36px rgba(30, 40, 120, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: cbotSlideUp 0.22s ease-out;
+}
+
+@keyframes cbotSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cbot-header {
+  background: #3b3fa8;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.cbot-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cbot-av-outer {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.cbot-av-inner {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cbot-online {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  background: #4ade80;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+.cbot-name {
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.cbot-sub {
+  color: rgba(255, 255, 255, 0.70);
+  font-size: 11px;
+  margin: 0;
+}
+
+.cbot-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.cbot-close-btn:hover {
+  background: rgba(255, 255, 255, 0.30);
+}
+
+.cbot-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 12px;
+  background: #f5f6fb;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.cbot-messages::-webkit-scrollbar {
+  display: none;
+}
+
+.cbot-chips-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cbot-chip {
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1.5px solid #cdd1ee;
+  background: #fff;
+  color: #2d2f6b;
+  white-space: nowrap;
+  font-family: inherit;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.cbot-chip:hover {
+  background: #eeeffe;
+  border-color: #a8aee8;
+}
+
+.cbot-chip:active {
+  transform: scale(0.97);
+}
+
+.cbot-chip-sm {
+  font-size: 11px;
+  padding: 5px 11px;
+}
+
+.cbot-followup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-left: 36px;
+}
+
+.cbot-divider {
+  border: none;
+  border-top: 1px solid #e4e6f3;
+  margin: 2px 0;
+}
+
+.cbot-row {
+  display: flex;
+  gap: 8px;
+  animation: cbotFadeUp 0.2s ease-out;
+}
+
+.cbot-user-row {
+  flex-direction: row-reverse;
+}
+
+@keyframes cbotFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cbot-msg-av {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cbot-bot-av {
+  background: #fff;
+  border: 1.5px solid #dde1f0;
+}
+
+.cbot-user-av {
+  background: #3b3fa8;
+}
+
+.cbot-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: calc(100% - 36px);
+  gap: 3px;
+}
+
+.cbot-bubble {
+  padding: 9px 12px;
+  font-size: 13px;
+  line-height: 1.55;
+  word-wrap: break-word;
+}
+
+.cbot-bot-bubble {
+  background: #fff;
+  border: 1px solid #e3e6f4;
+  border-radius: 14px 14px 14px 3px;
+  color: #1e2060;
+  box-shadow: 0 1px 3px rgba(40, 50, 140, 0.07);
+}
+
+.cbot-user-bubble {
+  background: #3b3fa8;
+  color: #fff;
+  border-radius: 14px 14px 3px 14px;
+}
+
+.cbot-time {
+  font-size: 10px;
+  color: #a0a5c0;
+  padding: 0 2px;
+}
+
+.cbot-time-r {
+  text-align: right;
+}
+
+.cbot-typing {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 2px 0;
+}
+
+.cbot-typing span {
+  width: 6px;
+  height: 6px;
+  background: #9197d8;
+  border-radius: 50%;
+  animation: cbotBounce 1.2s infinite;
+}
+
+.cbot-typing span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.cbot-typing span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes cbotBounce {
+
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+
+  40% {
+    transform: translateY(-5px);
+  }
+}
+
+.cbot-service-card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e0e7ff;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  margin-top: 2px;
+}
+
+.cbot-sc-head {
+  background: #3b3fa8;
+  padding: 7px 11px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.cbot-sc-head span:last-child {
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 400;
+}
+
+.cbot-sc-body {
+  padding: 7px 11px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.cbot-sc-price {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.cbot-tag {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid;
+  font-weight: 500;
+}
+
+.cbot-tag-blue {
+  background: #eff6ff;
+  color: #2563eb;
+  border-color: #bfdbfe;
+}
+
+.cbot-tag-green {
+  background: #f0fdf4;
+  color: #16a34a;
+  border-color: #bbf7d0;
+}
+
+.cbot-tag-orange {
+  background: #fff7ed;
+  color: #ea580c;
+  border-color: #fed7aa;
+}
+
+.cbot-sc-foot {
+  padding: 6px 11px 9px;
+}
+
+.cbot-book-btn {
+  display: block;
+  text-align: center;
+  background: #3b3fa8;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 7px;
+  border-radius: 9px;
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+
+.cbot-book-btn:hover {
+  opacity: 0.88;
+}
+
+.cbot-handoff {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 10px;
+  padding: 9px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.cbot-ho-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #c2410c;
+  margin: 0;
+}
+
+.cbot-ho-hours {
+  font-size: 10px;
+  color: #fb923c;
+  margin: 0;
+}
+
+.cbot-ho-btns {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.cbot-ho-call {
+  background: #f97316;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 7px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cbot-ho-email {
+  border: 1px solid #fb923c;
+  color: #ea580c;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 7px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cbot-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: 9px 11px;
+}
+
+.cbot-err-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #b91c1c;
+  margin: 0 0 3px;
+}
+
+.cbot-err-sub {
+  font-size: 10px;
+  color: #ef4444;
+  margin: 0 0 7px;
+}
+
+.cbot-err-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.cbot-err-call {
+  background: #ef4444;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 7px;
+  text-decoration: none;
+}
+
+.cbot-err-email {
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 7px;
+  text-decoration: none;
+}
+
+.cbot-input-area {
+  flex-shrink: 0;
+  padding: 10px 12px 10px;
+  border-top: 1px solid #eef0f8;
+  background: #fff;
+}
+
+.cbot-listening {
+  font-size: 11px;
+  color: #3b3fa8;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 6px;
+  animation: cbotPulse 1.5s infinite;
+}
+
+.cbot-l-dot {
+  width: 6px;
+  height: 6px;
+  background: #3b3fa8;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.cbot-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cbot-input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 14px;
+  border: 1.5px solid #e3e6f4;
+  border-radius: 999px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  background: #f5f6fb;
+  color: #1e2060;
+  transition: border 0.15s, box-shadow 0.15s;
+}
+
+.cbot-input:focus {
+  border-color: #9197d8;
+  box-shadow: 0 0 0 3px rgba(100, 110, 220, 0.12);
+  background: #fff;
+}
+
+.cbot-input:disabled {
+  background: #f3f4f6;
+  cursor: not-allowed;
+}
+
+.cbot-input-btns {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.cbot-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.cbot-mic {
+  background: #f0f1f9;
+  color: #6b7280;
+}
+
+.cbot-mic:hover {
+  background: #eeeffe;
+  color: #3b3fa8;
+}
+
+.cbot-mic.active {
+  background: #3b3fa8;
+  color: #fff;
+  animation: cbotPulse 1.5s infinite;
+}
+
+.cbot-mic:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cbot-send {
+  background: #3b3fa8;
+  color: #fff;
+}
+
+.cbot-send:hover:not(:disabled) {
+  background: #5056c8;
+  box-shadow: 0 3px 10px rgba(59, 63, 168, 0.35);
+  transform: scale(1.05);
+}
+
+.cbot-send:disabled {
+  background: #e5e7eb;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.cbot-footer {
+  flex-shrink: 0;
+  background: #fff;
+  border-top: 1px solid #f0f1fa;
+  padding: 6px 12px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.cbot-footer-txt {
+  font-size: 11px;
+  color: #9196be;
+}
+
+.cbot-fab-wrap {
+  position: relative;
+}
+
+.cbot-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cbot-fab-label {
+  background: #3b3fa8;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(59, 63, 168, 0.28);
+  white-space: nowrap;
+  animation: cbotSlideLeft 0.25s ease;
+}
+
+@keyframes cbotSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.cbot-trigger.is-open .cbot-fab-label {
+  display: none;
+}
+
+.cbot-fab-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cbot-ping,
+.cbot-ping-2 {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+}
+
+.cbot-ping {
+  background: rgba(59, 63, 168, 0.30);
+  animation: cbotPing 1.6s infinite;
+}
+
+.cbot-ping-2 {
+  background: rgba(59, 63, 168, 0.18);
+  animation: cbotPing 1.6s infinite;
+  animation-delay: 0.4s;
+}
+
+.cbot-notif {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 16px;
+  height: 16px;
+  background: #3b3fa8;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  border-radius: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.cbot-fab {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #3b3fa8;
+  color: #fff;
+  transition: all 0.3s;
+  box-shadow: 0 4px 16px rgba(59, 63, 168, 0.42);
+}
+
+.cbot-fab:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 24px rgba(59, 63, 168, 0.52);
+}
+
+.cbot-fab.is-open {
+  background: #4b5563;
+  box-shadow: none;
+}
+
+.cbot-fab.is-open:hover {
+  transform: scale(1.04);
+}
+
+@keyframes cbotPing {
+  0% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes cbotPulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* ── Fullscreen on every device ──
+   The chat always occupies the full viewport when open. The polished
+   desktop styles below layer on at wider widths. */
+
+  /* FAB resting position when closed */
+  .cbot-wrap {
+    right: 14px;
+    bottom: 72px;
+  }
+
+  /* When open: take the entire viewport */
+  .cbot-wrap.is-open {
+    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .cbot-wrap.is-open .cbot-window {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100svh;
+    max-height: 100svh;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  /* Header — thumb-friendly, respects iOS notch */
+  .cbot-wrap.is-open .cbot-header {
+    padding: 16px 16px;
+    padding-top: max(16px, env(safe-area-inset-top));
+    background: linear-gradient(135deg, #3b3fa8 0%, #5056c8 100%);
+  }
+
+  .cbot-wrap.is-open .cbot-name {
+    font-size: 16px;
+  }
+
+  .cbot-wrap.is-open .cbot-sub {
+    font-size: 12px;
+  }
+
+  .cbot-wrap.is-open .cbot-close-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cbot-wrap.is-open .cbot-messages {
+    padding: 16px 14px;
+    gap: 12px;
+  }
+
+  .cbot-wrap.is-open .cbot-chip {
+    padding: 9px 16px;
+    font-size: 13px;
+  }
+
+  .cbot-wrap.is-open .cbot-chip-sm {
+    font-size: 12px;
+    padding: 7px 13px;
+  }
+
+  .cbot-wrap.is-open .cbot-bubble {
+    font-size: 14px;
+    padding: 11px 14px;
+    line-height: 1.55;
+  }
+
+  .cbot-wrap.is-open .cbot-msg-av {
+    width: 34px;
+    height: 34px;
+  }
+
+  .cbot-wrap.is-open .cbot-time {
+    font-size: 11px;
+  }
+
+  .cbot-wrap.is-open .cbot-input-area {
+    padding: 12px 14px;
+  }
+
+  .cbot-wrap.is-open .cbot-input {
+    font-size: 15px;
+    padding: 12px 18px;
+  }
+
+  .cbot-wrap.is-open .cbot-icon-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .cbot-wrap.is-open .cbot-input-row {
+    gap: 10px;
+  }
+
+  .cbot-wrap.is-open .cbot-footer {
+    padding: 8px 12px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+
+  .cbot-fab,
+  .cbot-ping,
+  .cbot-ping-2 {
+    width: 52px;
+    height: 52px;
+  }
+
+  .cbot-fab-label {
+    display: none;
+  }
+
+/* ── Polished desktop / wide-screen layout ──
+   Activates when the viewport is wide. Centers content with a max-width,
+   adds a soft gradient backdrop, and gives the header / input bar a
+   more premium feel. */
+@media (min-width: 900px) {
+  /* Soft gradient backdrop instead of flat light gray */
+  .cbot-wrap.is-open .cbot-window {
+    background: linear-gradient(180deg, #eef1fb 0%, #f5f7fc 100%);
+  }
+
+  /* Header: richer gradient, content centered, comfortable height */
+  .cbot-wrap.is-open .cbot-header {
+    padding: 18px max(40px, calc(50vw - 440px));
+    background: linear-gradient(135deg, #2a2da0 0%, #3b3fa8 50%, #5660d8 100%);
+    box-shadow: 0 4px 18px rgba(43, 46, 163, 0.15);
+  }
+
+  .cbot-wrap.is-open .cbot-name {
+    font-size: 18px;
+  }
+
+  .cbot-wrap.is-open .cbot-sub {
+    font-size: 13px;
+  }
+
+  .cbot-wrap.is-open .cbot-close-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Messages: centered column with breathable padding */
+  .cbot-wrap.is-open .cbot-messages {
+    padding: 28px max(40px, calc(50vw - 440px));
+    gap: 14px;
+    background: transparent;
+  }
+
+  /* Chip pills: nicer spacing */
+  .cbot-wrap.is-open .cbot-chip {
+    padding: 10px 18px;
+    font-size: 13.5px;
+    box-shadow: 0 1px 2px rgba(20, 30, 100, 0.04);
+  }
+
+  .cbot-wrap.is-open .cbot-chip:hover {
+    box-shadow: 0 3px 8px rgba(59, 63, 168, 0.12);
+    transform: translateY(-1px);
+  }
+
+  /* Larger bubbles, but capped so they don't span the whole column */
+  .cbot-wrap.is-open .cbot-bubble {
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 12px 16px;
+    max-width: min(620px, 70%);
+  }
+
+  /* Slightly larger bot avatar */
+  .cbot-wrap.is-open .cbot-msg-av {
+    width: 38px;
+    height: 38px;
+  }
+
+  /* Input bar: clean white surface with subtle lift */
+  .cbot-wrap.is-open .cbot-input-area {
+    padding: 16px max(40px, calc(50vw - 440px));
+    background: #fff;
+    box-shadow: 0 -2px 12px rgba(43, 46, 163, 0.05);
+    border-top: 1px solid #e6e8f3;
+  }
+
+  .cbot-wrap.is-open .cbot-input {
+    font-size: 15px;
+    padding: 13px 22px;
+    background: #f5f7fc;
+  }
+
+  .cbot-wrap.is-open .cbot-input:focus {
+    background: #fff;
+  }
+
+  .cbot-wrap.is-open .cbot-icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Footer: centered, slight tint */
+  .cbot-wrap.is-open .cbot-footer {
+    padding: 10px max(40px, calc(50vw - 440px));
+    background: #fafbfd;
+  }
+
+  .cbot-wrap.is-open .cbot-footer-txt {
+    font-size: 12px;
+  }
 }
